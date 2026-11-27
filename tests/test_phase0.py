@@ -18,8 +18,12 @@ def test_home_and_health(tmp_path):
     app.dependency_overrides[get_db] = override_db
     try:
         client = TestClient(app)
-        assert client.get("/").status_code == 200
-        assert "Tu idea." in client.get("/").text
+        home = client.get("/")
+        assert home.status_code == 200
+        assert "Tu idea." in home.text
+        assert "ZurbarShop" in home.text
+        assert "Zurbar<span>Shop</span>" in home.text
+        assert "Taller Abierto" not in home.text
         assert client.get("/health").json() == {"status": "ok"}
     finally:
         app.dependency_overrides.clear()

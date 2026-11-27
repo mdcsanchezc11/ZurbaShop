@@ -1,5 +1,10 @@
 # Contexto canónico
 
+## Etapa actual: ZurbarShop
+
+- **ZS-01 (Cambio de identidad)**: El proyecto inicia la etapa **ZurbarShop**, sustituyendo `Taller Abierto` por `ZurbarShop` en los textos visibles de la aplicación (título por defecto `APP_NAME`, marca en cabecera, pie de página y `.env.example`), manteniendo el diseño visual, la wordmark bicolor (`Zurbar` + `Shop` con punto naranja) y las funcionalidades existentes.
+- Se conservan `cartel.jpg`, las rutas actuales, los roles internos (`visitor`, `student`, `teacher`, `admin`), permisos, autenticación, esquema de base de datos, migraciones y datos existentes sin añadir nuevas dependencias.
+
 ## Arquitectura y dominio
 
 - Una aplicación FastAPI con Jinja2, CSS/JavaScript local, SQLAlchemy, Alembic y SQLite local; Python 3.12. `cartel.jpg` es referencia visual y se conserva. Los ocho creadores, cinco productos y precios son ficticios.

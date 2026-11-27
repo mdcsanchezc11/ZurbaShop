@@ -1,4 +1,10 @@
-# Estado actual — organización de cuentas del Taller Abierto
+# Estado actual — ZurbarShop (ZS-01: cambio de identidad)
+
+Etapa **ZurbarShop** iniciada en local con la microfase **ZS-01**. Se ha sustituido `Taller Abierto` por `ZurbarShop` en todos los textos visibles de la aplicación: `app_name` por defecto en `app/config.py`, wordmark (`Zurbar<span>Shop</span>`) y pie de página en `app/templates/base.html`, plantilla `.env.example` y `.env` local. Se mantienen intactos el diseño, `cartel.jpg`, las funcionalidades existentes, los roles internos (`visitor`, `student`, `teacher`, `admin`), permisos, autenticación, esquema, migraciones y datos, sin nuevas dependencias.
+
+Comprobaciones de ZS-01 en local: `alembic upgrade head` y `app.seed` sobre SQLite aislada completados; suite de pruebas en SQLite aislada (**23 correctas, 2 omitidas y 1 advertencia** — `23 passed, 2 skipped, 1 warning`, omitiendo los dos casos de PostgreSQL sin URL explícita), con verificación en `tests/test_phase0.py` de `ZurbarShop` y ausencia de `Taller Abierto` en la portada; comprobación de portada (`/`), rutas públicas y `/health` (`{"status": "ok"}`); `node --check app/static/notifications.js` correcto; arranque local de la aplicación comprobado en el puerto `8001`. Sin cambios en Neon, sin despliegue ni push a GitHub y sin iniciar todavía `ZS-02`. Siguiente paso pendiente: iniciar `ZS-02` cuando se autorice.
+
+## Registro anterior — organización de cuentas del Taller Abierto
 
 Microfase implementada y autorizada para publicación. Se conserva `STUDENT` como rol interno de artesano/a y `TEACHER` como responsable de tienda para mantener las cuentas y relaciones existentes. Se añade `ADMIN` mediante la revisión 0007, sin promover automáticamente a ningún docente. La promoción de la cuenta concreta de la persona administradora requiere un comando local con confirmación del alias y el ID; no se ha ejecutado sobre datos reales.
 

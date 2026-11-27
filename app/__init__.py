@@ -1,2 +1,2 @@
-"""Aplicación Taller Abierto."""
+"""Aplicación ZurbarShop."""
 
