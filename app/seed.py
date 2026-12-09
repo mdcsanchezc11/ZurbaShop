@@ -1,4 +1,4 @@
-"""Carga idempotente de los ocho creadores y cinco productos de demostración."""
+"""Carga explícita de los ocho creadores y cinco productos de demostración."""
 
 from decimal import Decimal
 
@@ -48,7 +48,20 @@ def seed_catalog() -> tuple[int, int]:
     return created_users, created_products
 
 
-if __name__ == "__main__":
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Carga opcional de datos de demostración")
+    parser.add_argument("--demo", action="store_true", help="Confirmar carga explícita de grupos y productos demo")
+    args = parser.parse_args(argv)
+    if not args.demo:
+        print("Carga automática de datos demo desactivada (ZS-03). Usa --demo para cargar ejemplos explícitamente.")
+        return 0
     users, products = seed_catalog()
-    print(f"Catálogo demo: {users} creadores nuevos, {products} productos nuevos.")
+    print(f"Catálogo demo: {users} grupos nuevos, {products} productos nuevos.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
 

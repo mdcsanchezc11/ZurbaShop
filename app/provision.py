@@ -10,8 +10,8 @@ from app.models import LoginSession, User, UserRole
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Crear o renovar credenciales de creador o docente")
-    parser.add_argument("alias", help="Alias existente de creador o alias nuevo del docente")
+    parser = argparse.ArgumentParser(description="Crear o renovar credenciales de grupo o docente")
+    parser.add_argument("alias", help="Alias existente de grupo o alias nuevo del docente")
     parser.add_argument("--role", choices=("student", "teacher"), required=True)
     args = parser.parse_args()
     role = UserRole(args.role)
@@ -25,7 +25,7 @@ def main():
         if user and user.role != role:
             parser.error("El alias pertenece a otro rol.")
         if not user and role == UserRole.STUDENT:
-            parser.error("El creador debe existir en el catálogo antes de provisionarlo.")
+            parser.error("El grupo debe existir en el catálogo antes de provisionarlo.")
         if not user:
             user = User(alias=args.alias, role=role)
             db.add(user)

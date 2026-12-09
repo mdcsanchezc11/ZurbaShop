@@ -31,8 +31,11 @@ def render(request, name, context=None, status_code=200, csrf=False):
     return response
 
 
-def actor(request: Request, db: Session) -> User | None:
-    return current_user(db, request.cookies.get("ta_session"))
+def actor(request: Request, db: Session, *, allow_pending: bool = False) -> User | None:
+    user = current_user(db, request.cookies.get("ta_session"))
+    if user and user.must_change_password and not allow_pending:
+        raise HTTPException(403, "Debes cambiar tu contraseña provisional antes de continuar.")
+    return user
 
 
 @router.get("/entrar", response_class=HTMLResponse)
@@ -47,7 +50,8 @@ def login(request: Request, alias: str = Form(""), password: str = Form(""), csr
     if not user or user.role not in (UserRole.STUDENT, UserRole.TEACHER, UserRole.ADMIN) or not check_password(password, user.password_hash):
         return render(request, "login.html", {"error": "Credenciales incorrectas."}, status_code=401, csrf=True)
     revoke_session(db, request.cookies.get("ta_session"))
-    response = RedirectResponse("/panel", status_code=303)
+    destination = "/panel/clave" if user.must_change_password else "/panel"
+    response = RedirectResponse(destination, status_code=303)
     response.set_cookie("ta_session", new_session(db, user), httponly=True, samesite="lax", secure=get_settings().app_env == "production", max_age=43200)
     response.headers["Cache-Control"] = "no-store"
     return response

@@ -1,2 +1,2 @@
-"""Aplicación ZurbarShop."""
+"""Aplicación ZURBASHOP."""
 

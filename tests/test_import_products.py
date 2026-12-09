@@ -71,7 +71,7 @@ def test_product_import_rejects_whole_batch_on_bad_alias_or_conflict(tmp_path, m
     invalid = ("pieza-invalida", "responsable", "Otra", "Descripción", "PLA", "11.00", "products/foto.jpg")
     _csv(csv_path, [valid, invalid])
     with sessions() as db:
-        with pytest.raises(ImportErrorDetails, match="no es un perfil de artesano"):
+        with pytest.raises(ImportErrorDetails, match="no es un perfil de grupo"):
             import_items(db, read_items(csv_path), apply=True)
         assert db.scalar(select(func.count()).select_from(Product)) == 0
     _csv(csv_path, [valid, valid])

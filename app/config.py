@@ -9,7 +9,7 @@ from sqlalchemy.exc import ArgumentError
 
 
 class Settings(BaseSettings):
-    app_name: str = "ZurbarShop"
+    app_name: str = "ZURBASHOP"
     app_env: str = "development"
     database_url: str = "sqlite:///./data/taller_abierto.db"
     attachments_dir: str = "./private_uploads"

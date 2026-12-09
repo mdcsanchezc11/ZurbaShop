@@ -21,8 +21,8 @@ def test_home_and_health(tmp_path):
         home = client.get("/")
         assert home.status_code == 200
         assert "Tu idea." in home.text
-        assert "ZurbarShop" in home.text
-        assert "Zurbar<span>Shop</span>" in home.text
+        assert "ZURBASHOP" in home.text
+        assert "ZURBA<span>SHOP</span>" in home.text
         assert "Taller Abierto" not in home.text
         assert client.get("/health").json() == {"status": "ok"}
     finally:

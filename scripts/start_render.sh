@@ -10,5 +10,4 @@ if [ "$APP_ENV" != "production" ]; then
 fi
 python -c 'from app.config import get_settings; get_settings()'
 python -m alembic upgrade head
-python -m app.seed
 exec python -m uvicorn app.main:app --host 0.0.0.0 --port "$PORT" --no-access-log

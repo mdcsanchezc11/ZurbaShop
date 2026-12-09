@@ -8,7 +8,7 @@ from app.database import Base, make_engine
 from app.main import app
 from app.models import Product, User, UserRole
 from app.routes import get_db
-from app.seed import seed_catalog
+from app.seed import main as seed_main, seed_catalog
 
 
 def test_seed_is_reproducible_and_preserves_other_data(tmp_path, monkeypatch):
@@ -51,7 +51,22 @@ def test_catalog_detail_404_and_local_navigation(tmp_path):
         assert "Filamento PLA" in client.get("/productos/figura-personalizada-3d").text
         assert client.get("/productos/no-existe").status_code == 404
         assert client.get("/creadores").text.count("class=\"creator-card card\"") == 8
+        creators_page = client.get("/creadores").text
+        assert "Conoce a los grupos" in creators_page
+        assert "Artesanos" not in creators_page and "artesano" not in creators_page.lower()
+        assert "Conoce a los grupos" in client.get("/").text
     finally:
         app.dependency_overrides.clear()
         seed_module.SessionLocal = old_session
+
+
+def test_seed_cli_does_not_auto_populate_without_demo_flag(tmp_path, monkeypatch):
+    engine = make_engine(f"sqlite:///{tmp_path / 'empty.db'}")
+    Base.metadata.create_all(engine)
+    TestingSession = sessionmaker(engine, autoflush=False)
+    monkeypatch.setattr("app.seed.SessionLocal", TestingSession)
+    assert seed_main([]) == 0
+    with TestingSession() as session:
+        assert session.scalar(select(func.count()).select_from(User)) == 0
+        assert session.scalar(select(func.count()).select_from(Product)) == 0
 

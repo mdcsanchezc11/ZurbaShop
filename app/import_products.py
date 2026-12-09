@@ -72,7 +72,7 @@ def read_items(csv_path: Path) -> list[Item]:
                 errors.append(f"Fila {line}: slug repetido en el CSV: {slug}.")
             seen.add(slug)
             if not alias or len(alias) > 80:
-                errors.append(f"Fila {line}: alias de artesano vacío o demasiado largo.")
+                errors.append(f"Fila {line}: alias de grupo vacío o demasiado largo.")
             for label, value, limit in (("name", name, 160), ("description", description, 5000), ("material", material, 160)):
                 if not value or len(value) > limit:
                     errors.append(f"Fila {line}: {label} vacío o demasiado largo (máximo {limit}).")
@@ -107,7 +107,7 @@ def import_items(db: Session, items: list[Item], *, apply: bool = False) -> tupl
     for item in items:
         artisan = users.get(item.artisan_alias)
         if artisan is None or artisan.role != UserRole.STUDENT or not artisan.is_active:
-            errors.append(f"Fila {item.line}: @{item.artisan_alias} no es un perfil de artesano activo existente.")
+            errors.append(f"Fila {item.line}: @{item.artisan_alias} no es un perfil de grupo activo existente.")
             continue
         product = existing.get(item.slug)
         if product is not None:

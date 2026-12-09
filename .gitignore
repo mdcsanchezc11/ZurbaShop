@@ -1,7 +1,9 @@
 # Entornos y paquetes locales
 .venv/
+.venv*/
 .neon-tooling/
 .codex/
+.agents/
 venv/
 env/
 .virtualenv/
@@ -49,5 +51,6 @@ test-results/
 ~$*
 .DS_Store
 Thumbs.db
+SALIDA_PROMPT.md
 
 .neon

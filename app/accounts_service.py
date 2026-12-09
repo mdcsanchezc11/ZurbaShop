@@ -74,10 +74,10 @@ def create_account(db: Session, actor: User, *, role_name: str, mode: str, alias
 
     if mode == "existing":
         if role != UserRole.STUDENT or existing_user_id is None:
-            raise AccountError("Selecciona un perfil de artesano disponible.")
+            raise AccountError("Selecciona un perfil de grupo disponible.")
         user = db.get(User, existing_user_id)
         if user is None or user.role != UserRole.STUDENT or not user.is_active:
-            raise AccountError("Perfil de artesano no disponible.", 404)
+            raise AccountError("Perfil de grupo no disponible.", 404)
         if user.password_hash:
             raise AccountError("Ese alias ya tiene acceso. Usa el restablecimiento.", 409)
     elif mode == "new":
@@ -93,6 +93,7 @@ def create_account(db: Session, actor: User, *, role_name: str, mode: str, alias
 
     password = _temporary_password()
     user.password_hash = hash_password(password)
+    user.must_change_password = True
     try:
         db.commit()
     except IntegrityError:
@@ -105,6 +106,7 @@ def reset_access(db: Session, actor: User, user_id: int) -> tuple[User, str]:
     user = _target(db, actor, user_id)
     password = _temporary_password()
     user.password_hash = hash_password(password)
+    user.must_change_password = True
     _revoke_sessions(db, user.id)
     db.commit()
     return user, password
@@ -130,5 +132,6 @@ def change_own_password(db: Session, actor: User, current_password: str, new_pas
         actor.password_hash = hash_password(new_password)
     except ValueError:
         raise AccountError("La contraseña nueva debe tener entre 12 y 1024 caracteres.") from None
+    actor.must_change_password = False
     _revoke_sessions(db, actor.id)
     db.commit()

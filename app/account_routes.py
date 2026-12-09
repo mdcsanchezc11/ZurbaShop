@@ -71,16 +71,16 @@ def account_status(user_id: int, request: Request, active: str = Form(""), csrf_
 
 @router.get("/panel/clave")
 def password_page(request: Request, db: Session = Depends(get_db)):
-    user = actor(request, db)
+    user = actor(request, db, allow_pending=True)
     if user is None or user.role not in (UserRole.ADMIN, UserRole.TEACHER, UserRole.STUDENT):
         raise HTTPException(403, "Acción no permitida.")
-    return render(request, "password_change.html", csrf=True)
+    return render(request, "password_change.html", {"user": user}, csrf=True)
 
 
 @router.post("/panel/clave")
 def password_update(request: Request, current_password: str = Form(""), new_password: str = Form(""), confirmation: str = Form(""), csrf_token: str = Form(""), db: Session = Depends(get_db)):
     verify(request, csrf_token)
-    user = actor(request, db)
+    user = actor(request, db, allow_pending=True)
     if user is None:
         raise HTTPException(403, "Acción no permitida.")
     try:

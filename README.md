@@ -21,13 +21,14 @@ if (-not (Test-Path .venv)) { py -3.12 -m venv .venv }
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 New-Item -ItemType Directory -Force data | Out-Null
 .\.venv\Scripts\python.exe -m alembic upgrade head
-.\.venv\Scripts\python.exe -m app.seed
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-Abrir `http://127.0.0.1:8000/`; salud en `/health`. `app.seed` puede repetirse sin duplicar el catálogo ni borrar datos ajenos. Si ya existe `.env` o la base, conservarlos. Alembic aplica solo migraciones pendientes. La revisión 0006 inicializa los mensajes anteriores como leídos para quienes tenían acceso; no modifica encargos, mensajes ni adjuntos.
+Abrir `http://127.0.0.1:8000/`; salud en `/health`. La base queda vacía: no se carga catálogo de demostración de forma automática. `python -m app.seed` solo informa y requiere `--demo` para crear ejemplos explícitamente. Si ya existe `.env` o la base, conservarlos. Alembic aplica solo migraciones pendientes. La revisión 0006 inicializa los mensajes anteriores como leídos para quienes tenían acceso; no modifica encargos, mensajes ni adjuntos.
 
-Para preparar accesos de demo, ejecutar por separado y elegir contraseñas privadas cuando el comando las solicite:
+Cuando se autorice la creación de cuentas, ejecutar por separado y elegir contraseñas privadas cuando el comando las solicite:
+
+
 
 ```powershell
 .\.venv\Scripts\python.exe -m app.provision luna_taller --role student
